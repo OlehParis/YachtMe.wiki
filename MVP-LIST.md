@@ -4,7 +4,7 @@
 
 ## **User Authentication**
 
-## **Sign Up**: Users can create a new account.
+* Sign Up: Users can create a new account.
 * Login: Users can log into their accounts.
 * Logout: Users can log out of their accounts.
 * Profile Management: Users can view and edit their profile information.
