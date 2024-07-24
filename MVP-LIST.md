@@ -2,20 +2,20 @@
 
 ## **Core Features**
 
-##User Authentication
+## **User Authentication**
 
-##Sign Up: Users can create a new account.
+## **Sign Up**: Users can create a new account.
 * Login: Users can log into their accounts.
 * Logout: Users can log out of their accounts.
 * Profile Management: Users can view and edit their profile information.
 
-##Yacht Management
+## **Yacht Management**
 * Create Yacht Listing: Users can post a new yacht for charter.
 * View Yacht Listing: Users can view details of individual yachts.
 * Update Yacht Listing: Users can edit information about their yachts.
 * Delete Yacht Listing: Users can remove their yachts from the platform.
 
-##Booking MVP 
+## **Booking** 
 * Create Booking: Users can book yachts for specified dates.
 * View Booking Details: Users can view their booking details.
 * Update Booking: Users can modify their existing bookings.
