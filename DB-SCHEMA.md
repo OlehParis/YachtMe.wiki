@@ -1,0 +1,1 @@
+![db_schema](https://crosstalkappbuck.s3.us-east-2.amazonaws.com/Screenshot+2024-07-22+at+10.48.42%E2%80%AFPM.png)
