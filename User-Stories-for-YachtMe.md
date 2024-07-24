@@ -1,5 +1,5 @@
 
- #User Stories
+ # User Stories
 ## User Authentication
 * As a new user, I want to be able to sign up for an account, so that I can start using the YachtMe platform.
 * As a returning user, I want to log into my account, so that I can access my saved yachts and bookings.
