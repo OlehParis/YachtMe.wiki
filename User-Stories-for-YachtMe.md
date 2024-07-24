@@ -7,10 +7,10 @@
 * As a user, I want to view and edit my profile information, so that my details are always up-to-date.
 
 ## Yacht Management
-## As a yacht owner, I want to create a new yacht listing, so that I can offer my yacht for charter.
-## As a yacht owner, I want to view the details of my yacht listings, so that I can see what information is available to potential customers.
-## As a yacht owner, I want to update my yacht listing information, so that I can ensure all details are accurate and current.
-## As a yacht owner, I want to delete a yacht listing, so that I can remove yachts that are no longer available for charter.
+* As a yacht owner, I want to create a new yacht listing, so that I can offer my yacht for charter.
+* As a yacht owner, I want to view the details of my yacht listings, so that I can see what information is available to potential customers.
+* As a yacht owner, I want to update my yacht listing information, so that I can ensure all details are accurate and current.
+*  As a yacht owner, I want to delete a yacht listing, so that I can remove yachts that are no longer available for charter.
 
 ## Booking Management
 * As a user, I want to book a yacht for specific dates, so that I can plan my trip.
