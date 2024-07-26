@@ -440,7 +440,7 @@ Creates and returns a new yacht.
       "length": 43,
       "year": 2019
       
-    }
+    }c
     ```
 
 - Successful Response
@@ -600,7 +600,7 @@ Updates and returns an existing spot.
       "description": "Cool yacht",
       "price": 123
       "length": 43,
-      "year": "2020"
+      "year": 2020
     }
     ```
 
@@ -625,7 +625,7 @@ Updates and returns an existing spot.
       "description": "Cool yacht",
       "price": 123
       "length": 43,
-      "year": "2020"
+      "year": 2020
       
     }
     ```
