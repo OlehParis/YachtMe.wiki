@@ -452,21 +452,49 @@ Creates and returns a new yacht.
 
     ```json
     {
+     Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
       "id": 1,
       "ownerId": 1,
-      "address": "1322 Collins ave",
-      "city": "Miami",
-      "state": "Florida",
+      "address": "123 Disney Lane",
+      "city": "San Francisco",
+      "state": "California",
       "country": "United States of America",
       "lat": 37.7645358,
       "lng": -122.4730327,
-      "name": "Waves",
-      "description": "Amazing boat",
-      "price": 1233,
-      "length": 43,
+      "name": "App Academy",
+      "description": "Place where web developers are created",
+      "price": 123,
+      "length": 49
       "year": 2019
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
+      "YachtImages": [
+        {
+          "id": 1,
+          "url": "image url",
+          "preview": true
+        },
+        {
+          "id": 2,
+          "url": "image url",
+          "preview": false
+        }
+      ],
+      "Owner": {
+        "id": 1,
+        "firstName": "Nick",
+        "lastName": "Doe"
+      }
+    }
+    ```
     }
     ```
 
@@ -494,7 +522,86 @@ Creates and returns a new yacht.
     }
     ```
 
-Successful Response
+## Add an Image to a Yacht based on the yacht's id
+
+Create and return a new image for a yacht specified by id.
+
+- Require Authentication: true
+- Require proper authorization: yacht must belong to the current user
+- Request
+
+  - Method: POST
+  - URL: /api/yachts/:yachtId/images
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "url": "image url",
+      "preview": true
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url",
+      "preview": true
+    }
+    ```
+
+- Error response: Couldn't find a Spot with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found"
+    }
+    ```
+
+### Edit a Yacht
+
+Updates and returns an existing spot.
+
+- Require Authentication: true
+- Require proper authorization: Yacht must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/yachts/:yachtId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+     
+      "address": "1322 Collins ave",
+      "city": "Miami",
+      "state": "Florida",
+      "country": "United States of America",
+      "length": "length is required"
+      "name": "Waves",
+      "description": "Amazing boat",
+      "price": 1233,
+      "length": 43,
+      "year": "year is required"
+    }
+    ```
+
+- Successful Response
 
   - Status Code: 200
   - Headers:
@@ -515,26 +622,85 @@ Successful Response
       "price": 1233,
       "length": 43,
       "year": "year is required"
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "YachtImages": [
-        {
-          "id": 1,
-          "url": "image url",
-          "preview": true
-        },
-        {
-          "id": 2,
-          "url": "image url",
-          "preview": false
-        }
-      ],
-      "Owner": {
-        "id": 1,
-        "firstName": "Nick",
-        "lastName": "Doe"
+      
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", 
+      "errors": {
+        "address": "Street address is required",
+        "city": "City is required",
+        "state": "State is required",
+        "country": "Country is required",
+        "lat": "Latitude must be within -90 and 90",
+        "lng": "Longitude must be within -180 and 180",
+        "name": "Name must be less than 50 characters",
+        "description": "Description is required",
+        "price": "Price per day must be a positive number"
       }
     }
     ```
+
+- Error response: Couldn't find a Spot with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Yacht couldn't be found"
+    }
+    ```
+
+### Delete a Yacht
+
+Deletes an existing spot.
+
+- Require Authentication: true
+- Require proper authorization: YAcht must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/yachts/:yachtId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+- Error response: Couldn't find a Yacht with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Yacht couldn't be found"
+    }
+    ```
+
+
 
 
