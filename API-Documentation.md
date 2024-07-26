@@ -671,10 +671,10 @@ Updates and returns an existing spot.
 
 ### Delete a Yacht
 
-Deletes an existing spot.
+Deletes an existing yacht.
 
 - Require Authentication: true
-- Require proper authorization: YAcht must belong to the current user
+- Require proper authorization: Yacht must belong to the current user
 - Request
 
   - Method: DELETE
@@ -708,5 +708,405 @@ Deletes an existing spot.
     ```
 
 
+## BOOKINGS
+
+## Get all of the Current User's Bookings
+
+Return all the bookings that the current user has made.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/bookings/current
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Bookings": [
+        {
+          "id": 1,
+          "YachtId": 1,
+          "Yacht": {
+            "id": 1,
+            "ownerId": 1,
+            "address": "123 Disney Lane",
+            "city": "San Francisco",
+            "state": "California",
+            "country": "United States of America",
+            "lat": 37.7645358,
+            "lng": -122.4730327,
+            "name": "App Academy",
+            "price": 123,
+            "previewImage": "image URL"
+            "length": 49.
+            "Year":2019
+          },
+          "userId": 2,
+          "startDateTime": "2021-11-19",
+          "endDateTime": "2021-11-20",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+### Get all Bookings for a Yacht based on the Yacht's id
+
+Return all the bookings for a yacht specified by id.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/yacht/:yachtId/bookings
+  - Body: none
+
+- Successful Response: If you ARE NOT the owner of the spot.
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Bookings": [
+        {
+          "yachtId": 1,
+          "startDateTime": "2021-11-19",
+          "endDateTime": "2021-11-20"
+        }
+      ]
+    }
+    ```
+
+- Successful Response: If you ARE the owner of the spot.
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Bookings": [
+        {
+          "User": {
+            "id": 2,
+            "firstName": "Nick",
+            "lastName": "Doe"
+          },
+          "id": 1,
+          "yachtId": 1,
+          "userId": 2,
+          "startDate": "2021-11-19",
+          "endDate": "2021-11-20",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+- Error response: Couldn't find a Yacht with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Yacht couldn't be found"
+    }
+    ```
+
+### Create a Booking from a Yacht based on the Yacht's id
+
+Create and return a new booking from a Yacht specified by id.
+
+- Require Authentication: true
+- Require proper authorization: Spot must NOT belong to the current user
+- Request
+
+  - Method: POST
+  - URL: /api/yachts/:yachtId/bookings
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "startDateTime": "2021-11-19 20:14:15",
+      "endDateTime": "2021-11-20 20:14:15"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "spotId": 1,
+      "userId": 2,
+      "startDateTime": "2021-11-19",
+      "endDateTime": "2021-11-20",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", // 
+      "errors": {
+        "startDateTime": "startDateTime cannot be in the past",
+        "endDateTime": "endDateTime cannot be on or before startDateTime"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Spot with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Yacht couldn't be found"
+    }
+    ```
+
+- Error response: Booking conflict
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Sorry, this Yacht is already booked for the specified dates",
+      "errors": {
+        "startDate": "Start date or time  conflicts with an existing booking",
+        "endDate": "End date or time conflicts with an existing booking"
+      }
+    }
+    ```
+
+### Edit a Booking
+
+Update and return an existing booking.
+
+- Require Authentication: true
+- Require proper authorization: Booking must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/bookings/:bookingId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "startDateTime": "2021-11-19 20:45:45",
+      "endDateTime": "2021-11-20 21:24:24"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "yachtId": 1,
+      "userId": 2,
+      "startDateTime": "2021-11-19",
+      "endDateTime": "2021-11-20",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", 
+      "errors": {
+        "startDateTime": "startDateTime cannot be in the past",
+        "endDate": "endDateTimee cannot be on or before startDate"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Booking with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Booking couldn't be found"
+    }
+    ```
+
+- Error response: Can't edit a booking that's past the end date
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Past bookings can't be modified"
+    }
+    ```
+
+- Error response: Booking conflict
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Sorry, this Yacht is already booked for the specified dates or time",
+      "errors": {
+        "startDateTime": "Start date conflicts with an existing booking",
+        "endDateTime": "End date conflicts with an existing booking"
+      }
+    }
+    ```
+
+## Delete a Booking (cancel reservation) 
+
+Delete an existing booking.
+
+- Require Authentication: true
+- Require proper authorization: Booking must belong to the current user or the
+  Yacht must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/bookings/:bookingId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+- Error response: Couldn't find a Booking with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Booking couldn't be found"
+    }
+    ```
+
+- Error response: Bookings that have been started can't be deleted
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bookings that have been started can't be deleted"
+    }
+    ```
+
+## IMAGES
+
+### Delete a Yacht Image
+
+Delete an existing image for a Yacht.
+
+- Require Authentication: true
+- Require proper authorization: Yacht must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /api/yacht-images/:imageId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+- Error response: Couldn't find a Yacht Image with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Yacht Image couldn't be found"
+    }
+    ```
 
 
