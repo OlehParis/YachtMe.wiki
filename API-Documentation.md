@@ -588,16 +588,17 @@ Updates and returns an existing spot.
     ```json
     {
      
-      "address": "1322 Collins ave",
+      "address": "133 collins ave",
       "city": "Miami",
       "state": "Florida",
       "country": "United States of America",
-      "length": "length is required"
-      "name": "Waves",
-      "description": "Amazing boat",
-      "price": 1233,
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Cool yacht",
+      "price": 123
       "length": 43,
-      "year": "year is required"
+      "year": "2020"
     }
     ```
 
@@ -612,16 +613,17 @@ Updates and returns an existing spot.
     {
       "id": 1,
       "ownerId": 1,
-      "address": "1322 Collins ave",
+         "address": "133 collins ave",
       "city": "Miami",
       "state": "Florida",
       "country": "United States of America",
-      "length": "length is required"
-      "name": "Waves",
-      "description": "Amazing boat",
-      "price": 1233,
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Cool yacht",
+      "price": 123
       "length": 43,
-      "year": "year is required"
+      "year": "2020"
       
     }
     ```
@@ -646,11 +648,13 @@ Updates and returns an existing spot.
         "name": "Name must be less than 50 characters",
         "description": "Description is required",
         "price": "Price per day must be a positive number"
+        "year" : "year must be in range of 1800-3000"
+        "length": "length must be a positive number"
       }
     }
     ```
 
-- Error response: Couldn't find a Spot with the specified id
+- Error response: Couldn't find a yacht with the specified id
 
   - Status Code: 404
   - Headers:
