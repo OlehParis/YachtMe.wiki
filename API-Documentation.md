@@ -879,7 +879,7 @@ Create and return a new booking from a Yacht specified by id.
 
     ```json
     {
-      "message": "Bad Request", // 
+      "message": "Bad Request", 
       "errors": {
         "startDateTime": "startDateTime cannot be in the past",
         "endDateTime": "endDateTime cannot be on or before startDateTime"
