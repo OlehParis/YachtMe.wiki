@@ -450,9 +450,10 @@ Creates and returns a new yacht.
     - Content-Type: application/json
   - Body:
 
-    ```json
+      ```json
     {
-     Successful Response }
+      "message": "Succsess"
+    }
     ```
 
   - Status Code: 200
