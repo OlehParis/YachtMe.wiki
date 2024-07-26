@@ -452,8 +452,8 @@ Creates and returns a new yacht.
 
     ```json
     {
-     Successful Response
-     ```
+     Successful Response }
+    ```
 
   - Status Code: 200
   - Headers:
