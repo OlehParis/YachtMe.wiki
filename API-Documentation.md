@@ -74,7 +74,7 @@ Returns the information about the current user that is logged in.
         "firstName": "Nick",
         "lastName": "Doe",
         "email": "NickDoe.first@gmail.com",
-        "username": "broker"
+ 
       }
     }
     ```
@@ -128,7 +128,6 @@ information.
         "firstName": "Nick",
         "lastName": "Doe",
         "email": "nickDoe.fist@gmail.com",
-        "username": "broker"
       }
     }
     ```
@@ -178,11 +177,11 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
+      "firstName": "Nick",
+      "lastName": "Doe",
+      "email": "NickDoe@gmail.com",
       "password": "secret password"
+      "referralCode": "referralCode"  // Optional
     }
     ```
 
