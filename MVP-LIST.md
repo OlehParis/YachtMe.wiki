@@ -26,6 +26,9 @@
 * View Review: Users can view Reviews and star ratings.
 * Delete Review: Users can delete a review that belongs to them.
 
+## **Referal and Credit**
+* User can refer another user after a successful booking, both users get credit.
+
 ## **Map Integration**
 * View Yacht Location on Google Maps: Users can view the location of yachts on Google Maps for better navigation and planning.
 
