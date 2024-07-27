@@ -1107,5 +1107,230 @@ Delete an existing image for a Yacht.
       "message": "Yacht Image couldn't be found"
     }
     ```
+### REVIEWS
+
+## Get all Reviews of the Current User
+
+Returns all the reviews written by the current user.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/reviews/current
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "yachtId": 1,
+          "review": "This was an excellent yacht!",
+          "stars": 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "User": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "Yacht": {
+            "id": 1,
+            "ownerId": 1,
+            "address": "123 Disney Lane",
+            "city": "San Francisco",
+            "state": "California",
+            "country": "United States of America",
+   
+            "name": "Waves",
+            "price": 123,
+            "previewImage": "image url"
+          },
+          
+        }
+      ]
+    }
+    ```
+
+### Get all Reviews by a Yacht's id
+
+Returns all the reviews that belong to a Yacht specified by id.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/yachts/:yachtId/reviews
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "yachtId": 1,
+          "review": "This was an awesome spot!",
+          "stars": 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "User": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+        }
+      ]
+    }
+    ```
+
+- Error response: Couldn't find a Yacht with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Yacht couldn't be found"
+    }
+    ```
+
+### Create a Review for a Yacht based on the Yachts's id
+
+Create and return a new review for a spot specified by id.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/yachts/:yachtId/reviews
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "review": "This was an awesome spot!",
+      "stars": 5
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "yachtId": 1,
+      "review": "This was an excellent yacht!",
+      "stars": 5,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", 
+      "errors": {
+        "review": "Review text is required",
+        "stars": "Stars must be an integer from 1 to 5"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Yacht with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Yacht couldn't be found"
+    }
+    ```
+
+- Error response: Review from the current user already exists for the Spot
+
+  - Status Code: 500
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "User already has a review for this spot"
+    }
+    ```
+
+## Delete a Review
+
+Delete an existing review.
+
+- Require Authentication: true
+- Require proper authorization: Review must belong to the current user
+- Request
+
+  - Method: Delete
+  - URL: /api/reviews/:reviewId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+- Error response: Couldn't find a Review with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found"
+    }
+    ```
 
 
