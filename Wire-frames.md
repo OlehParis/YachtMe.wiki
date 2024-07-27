@@ -1,1 +1,1 @@
-https://www.figma.com/proto/uquNYvbpogvSlI56IYpEyJ/YachtMe?node-id=8-737&t=gr2W09FcOAjVD9wk-1
+https://www.figma.com/design/uquNYvbpogvSlI56IYpEyJ/YachtMe?m=auto&t=I5E1JVtK2EMNLRlH-6
