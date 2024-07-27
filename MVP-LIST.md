@@ -21,6 +21,10 @@
 * Update Booking: Users can modify their existing bookings.
 * Cancel Booking: Users can cancel their bookings.
 
+## **Reviews**
+* Create Review: Users can post reviews after booking a yacht.
+* View Review: Users can view Reviews and star ratings.
+* Delete Review: Users can delete a review that belongs to them.
 
 ## **Map Integration**
 * View Yacht Location on Google Maps: Users can view the location of yachts on Google Maps for better navigation and planning.
