@@ -1,1 +1,1 @@
-![db_schema]https://crosstalkappbuck.s3.us-east-2.amazonaws.com/dbSchemaChatme.png
+![db_schema] https://crosstalkappbuck.s3.us-east-2.amazonaws.com/dbschemaYachtme.png
