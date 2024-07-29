@@ -1,1 +1,1 @@
-![db_schema] https://crosstalkappbuck.s3.us-east-2.amazonaws.com/dbschemaYachtme.png
+![db_schema] <img width="958" alt="Screenshot 2024-07-29 at 7 28 42 PM" src="https://github.com/user-attachments/assets/7cd478cc-1cee-49e7-85a1-b25080c1a76b">
