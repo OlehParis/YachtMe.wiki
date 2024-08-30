@@ -22,6 +22,10 @@
 * As a user, I want to search for yachts available in a specific city, so that I can find options that meet my location requirements.
 * As a user, I want to sort yachts based on criteria such as price, size, and availability, so that I can easily find yachts that meet my preferences.
 
+## Referral Program
+* As a Referrer, I want to be able to share referral code with other users.
+* As a referred user, I want to be able to sign un with a referral link and get credit.
+
 ## Map Integration
 * As a user, I want to view the location of yachts on Google Maps, so that I can better understand where the yachts are docked.
 
