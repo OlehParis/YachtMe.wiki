@@ -1,1 +1,2 @@
-![db_schema] <img width="958" alt="Screenshot 2024-07-29 at 7 28 42 PM" src="https://github.com/user-attachments/assets/7cd478cc-1cee-49e7-85a1-b25080c1a76b">
+![db_schema] 
+![Screenshot 2024-08-30 at 7 47 12 PM](https://github.com/user-attachments/assets/eb053888-dca3-4b15-8d05-27dea97c4d1a)
